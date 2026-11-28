@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bargain Beacon — Real Black Friday Deals, Checked Today</title>
+<meta name="description" content="79 real Black Friday 2026 deals across 10 stores, each price checked Nov 28, 2026, with price history, cross-store comparison, a traps audit, a shortlist and a budget calculator.">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>🔦 Bargain <span class="beam">Beacon</span></h1>
+    <p class="lede">Real Black Friday deals, checked today — not yesterday's prices, not padded
+    “was” prices. Every card shows its store, its sale price, its usual price, its
+    90-day history and the moment we checked it.</p>
+    <div class="stats">
+      <div class="stat"><b id="stat-deals">–</b><span>deals checked</span></div>
+      <div class="stat"><b id="stat-stores">–</b><span>stores</span></div>
+      <div class="stat"><b id="stat-lows">–</b><span>all-time lows</span></div>
+      <div class="stat"><b id="stat-saved">–</b><span>total savings vs list</span></div>
+    </div>
+    <p class="updated">Prices checked Nov 28, 2026, 11:45 CST · Black Friday sale ends Nov 29 at most
+    stores · Cyber Monday Nov 30. Best Buy doorbuster prices end today, Nov 28.</p>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <input type="search" id="f-search" placeholder="Search deals — try “airpods”, “oled”, “lego”…" aria-label="Search deals">
+    <select id="f-cat" aria-label="Filter by category"></select>
+    <select id="f-store" aria-label="Filter by store"></select>
+    <select id="f-off" aria-label="Minimum discount">
+      <option value="0">Any discount</option>
+      <option value="20">20% off or more</option>
+      <option value="30">30% off or more</option>
+      <option value="40">40% off or more</option>
+      <option value="50">50% off or more</option>
+    </select>
+    <select id="f-sort" aria-label="Sort deals">
+      <option value="saving">Biggest saving $</option>
+      <option value="pct">Biggest % off</option>
+      <option value="price">Lowest price</option>
+      <option value="name">Name A–Z</option>
+    </select>
+    <div class="view-toggle" role="group" aria-label="View">
+      <button data-view="cards" class="on" type="button">▦ Cards</button>
+      <button data-view="list" type="button">☰ List</button>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <p class="count-line" id="count-line">Loading deals…</p>
+
+  <section id="top" aria-labelledby="top-h">
+    <h2 id="top-h">⭐ Top picks — the three deals to grab first</h2>
+    <p class="sub">Biggest real savings of the day, all verified this morning.</p>
+    <div class="grid" id="top-picks"></div>
+  </section>
+
+  <section id="compare" aria-labelledby="cmp-h">
+    <h2 id="cmp-h">⚖️ Same product, every store — cross-store compare</h2>
+    <p class="sub" id="compare-count"></p>
+    <div class="table-scroll">
+      <table class="compare" id="compare-table"></table>
+    </div>
+    <p class="sub">Green marks the lowest price we found. AirPods Pro 3 are $149 at Amazon and
+    Walmart — a dollar less than Best Buy and Target.</p>
+  </section>
+
+  <section id="traps" aria-labelledby="trap-h">
+    <h2 id="trap-h">🚨 Traps audit — deals that fail the smell test</h2>
+    <p class="sub" id="trap-count"></p>
+    <div class="traps" id="traps"></div>
+  </section>
+
+  <section id="all" aria-labelledby="all-h">
+    <h2 id="all-h">All deals</h2>
+    <p class="sub">Sorted by biggest dollar saving. Each card carries its price history:
+    list price, today's price, and the 90-day low where we could track one.</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="tools" aria-labelledby="tools-h">
+    <h2 id="tools-h">🧰 Shortlist, budget &amp; coupons</h2>
+    <p class="sub">Save deals, then see what they cost against your budget.</p>
+    <div class="tools">
+      <div class="tool-box">
+        <h3>📌 My shortlist (<span id="short-count">0</span>)</h3>
+        <p>Total: <span class="big-num" id="short-total">$0</span>
+        · You save <span class="big-num" id="short-saved">$0</span></p>
+        <ul id="short-list"></ul>
+      </div>
+      <div class="tool-box">
+        <h3>💰 Budget calculator</h3>
+        <label>My Black Friday budget: $<input type="number" id="f-budget" min="0" step="10" placeholder="500" aria-label="Budget in dollars"></label>
+        <p id="budget-result">Enter a budget to see what fits.</p>
+      </div>
+      <div class="tool-box">
+        <h3>🏷️ Codes that stack</h3>
+        <ul id="coupons"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="method" aria-labelledby="method-h">
+    <h2 id="method-h">How we check a deal</h2>
+    <ul>
+      <li><b>Read today, not last week.</b> Every price on this page was read on Nov 28, 2026
+      from the store itself or from a deals roundup that names the store. Each card names its
+      source and check time.</li>
+      <li><b>Verdicts mean something.</b> NEW LOW = the lowest price we can confirm for that
+      product. STRONG = a deep cut on a real street price. GOOD = worth buying if you need it.
+      ROUTINE = a small cut dressed as a sale. INFLATED = the “was” price was padded first.</li>
+      <li><b>History, not hype.</b> The bar on each card plots list price against today's price,
+      with a green tick for the 90-day low where a source tracks one. Where no 90-day low is
+      tracked, the card says so instead of inventing one.</li>
+      <li><b>Store links</b> open that store's search for the exact product, so you land on the
+      matching item, not a generic homepage.</li>
+      <li><b>Sources used today:</b> The Shortcut, Benzinga/TradingView, TechResearchOnline,
+      9to5Toys, Slickdeals, DealNews, Best Buy's Black Friday ad, Costco's Holiday Savings
+      flyer, Koupon.ai, ClarkDeals, NerdSnack, HomeStuffReviews, Miami Herald, BuzzFeed,
+      ViveLaVersion, The Beauty Look Book, 97.9 The Beat.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Bargain Beacon — an independent deal finder. Prices change and stock runs out; check the
+    store page before you buy. Not affiliated with any store named here. Deals verified
+    Nov 28, 2026.
+  </div>
+</footer>
+</body>
+</html>
